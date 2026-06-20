@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 布料入水物理模拟</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="app">
+        <canvas id="scene-canvas"></canvas>
+        
+        <div id="ui-panel">
+            <h2>布料入水模拟</h2>
+            <div class="control-group">
+                <label>布料质量: <span id="mass-value">1.0</span> kg</label>
+                <input type="range" id="mass-slider" min="0.1" max="5" step="0.1" value="1">
+            </div>
+            <div class="control-group">
+                <label>吸水系数: <span id="absorb-value">0.8</span></label>
+                <input type="range" id="absorb-slider" min="0.1" max="2" step="0.1" value="0.8">
+            </div>
+            <div class="control-group">
+                <label>水的密度: <span id="density-value">1.0</span></label>
+                <input type="range" id="density-slider" min="0.5" max="2" step="0.1" value="1">
+            </div>
+            <div class="control-group">
+                <button id="reset-btn">重置布料</button>
+                <button id="drop-btn">释放布料</button>
+            </div>
+            <div class="control-group">
+                <button id="drain-btn" class="full-width">一键排水</button>
+            </div>
+            <div class="info-group">
+                <p>当前布料质量: <span id="current-mass">1.00</span> kg</p>
+                <p>吸水率: <span id="water-absorbed">0</span>%</p>
+                <p>布料状态: <span id="cloth-status">待命中</span></p>
+                <p>容器水位: <span id="water-level">100</span>%</p>
+            </div>
+            <div class="hint">
+                <p>💡 提示：拖拽布料到水面上方释放</p>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
